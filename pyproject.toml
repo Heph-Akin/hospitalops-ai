@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hospitalops"
+version = "0.1.0"
+description = "Monthly A&E demand forecasting from NHS England public data (research prototype)"
+requires-python = ">=3.11"
+dependencies = ["pandas", "numpy", "statsmodels", "lightgbm", "scikit-learn", "matplotlib", "xlrd", "openpyxl", "streamlit"]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
